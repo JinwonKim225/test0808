@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microsoft Copilot Studio 소개</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#ffffff; --ink:#1e293b; --muted:#64748b;
+    --brand:#2563eb; --brand2:#7c3aed; --line:#e2e8f0; --soft:#f1f5f9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    background:var(--soft); color:var(--ink); line-height:1.7;
+  }
+  header{
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+    color:#fff; padding:70px 20px 60px; text-align:center;
+  }
+  header h1{font-size:2.5rem; margin-bottom:12px}
+  header p{opacity:.92; max-width:720px; margin:0 auto; font-size:1.05rem}
+  nav{
+    position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line);
+    display:flex; gap:6px; justify-content:center; flex-wrap:wrap; padding:10px; z-index:10;
+  }
+  nav button{
+    border:none; background:transparent; color:var(--muted); font-size:.95rem;
+    padding:8px 16px; border-radius:999px; cursor:pointer; transition:.2s;
+    font-family:inherit;
+  }
+  nav button:hover{background:var(--soft); color:var(--ink)}
+  nav button.active{background:var(--brand); color:#fff}
+  main{max-width:1000px; margin:0 auto; padding:36px 20px 80px}
+  section{display:none; animation:fade .35s ease}
+  section.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  h2{font-size:1.6rem; margin-bottom:6px}
+  .sub{color:var(--muted); margin-bottom:24px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:20px; transition:.2s;
+  }
+  .card:hover{transform:translateY(-4px); box-shadow:0 10px 24px rgba(15,23,42,.08)}
+  .card h3{font-size:1.05rem; margin-bottom:8px; color:var(--brand)}
+  .card p{font-size:.94rem; color:#475569}
+  ol.cases{list-style:none; counter-reset:c}
+  ol.cases li{
+    counter-increment:c; background:#fff; border:1px solid var(--line);
+    border-radius:14px; padding:18px 18px 18px 62px; margin-bottom:12px; position:relative;
+  }
+  ol.cases li::before{
+    content:counter(c); position:absolute; left:18px; top:18px;
+    width:30px; height:30px; border-radius:50%; background:var(--brand); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.9rem;
+  }
+  ol.cases strong{display:block; margin-bottom:4px}
+  .steps{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
+  .step{
+    flex:1 1 200px; background:#fff; border:1px solid var(--line);
+    border-left:4px solid var(--brand2); border-radius:10px; padding:14px 16px;
+  }
+  .step span{display:block; font-size:.78rem; color:var(--brand2); font-weight:700; letter-spacing:.05em}
+  ul.plain{list-style:none}
+  ul.plain li{
+    background:#fff; border:1px solid var(--line); border-radius:10px;
+    padding:12px 16px; margin-bottom:10px; font-size:.95rem;
+  }
+  ul.plain li b{color:var(--brand)}
+  footer{
+    text-align:center; padding:26px; color:var(--muted); font-size:.85rem;
+    border-top:1px solid var(--line); background:#fff;
+  }
+  footer a{color:var(--brand); text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Microsoft Copilot Studio</h1>
+  <p>AI 에이전트(코파일럿)를 로우코드 방식으로 만들고, 배포하고, 관리할 수 있는 Microsoft의 플랫폼</p>
+</header>
+
+<nav>
+  <button class="active" data-target="features">핵심 기능</button>
+  <button data-target="cases">활용 사례</button>
+  <button data-target="vscode">VS Code 확장</button>
+</nav>
+
+<main>
+  <section id="features" class="active">
+    <h2>핵심 기능</h2>
+    <p class="sub">Copilot Studio가 제공하는 주요 기능과 역량</p>
+    <div class="grid">
+      <div class="card"><h3>에이전트 생성·맞춤화</h3><p>업무를 자동화하거나 질문에 답하는 AI 에이전트를 조직의 톤, 워크플로, 비즈니스 규칙에 맞게 제작합니다.</p></div>
+      <div class="card"><h3>로우코드 + 프로코드</h3><p>직관적인 로우코드 도구로 시작해 API, 사용자 지정 커넥터, 스크립트로 기능을 확장할 수 있습니다.</p></div>
+      <div class="card"><h3>Microsoft 생태계 통합</h3><p>Teams, Power Platform, Microsoft Graph와 연동해 조직 데이터에 안전하게 접근하고 맥락 기반 응답을 제공합니다.</p></div>
+      <div class="card"><h3>외부 소스 연결</h3><p>서드파티 시스템용 커넥터와 API를 지원해 다양한 데이터 소스를 활용합니다.</p></div>
+      <div class="card"><h3>트리거와 작업 (자율 에이전트)</h3><p>새 레코드 생성, 고객 문의 같은 이벤트에 반응해 작업을 자동으로 실행합니다.</p></div>
+      <div class="card"><h3>계획 및 적응력</h3><p>다단계 워크플로를 계획하고, 입력이나 조건 변화에 따라 행동을 조정합니다.</p></div>
+      <div class="card"><h3>메모리 (맥락 유지)</h3><p>이전 상호작용의 맥락을 기억해 일관되고 개인화된 답변과 대화의 연속성을 제공합니다.</p></div>
+      <div class="card"><h3>확장성</h3><p>사용자 지정 플러그인, 커넥터, 고급 로직으로 복잡한 요구사항까지 확장할 수 있습니다.</p></div>
+      <div class="card"><h3>멀티채널 배포</h3><p>웹사이트, Teams 등 여러 앱에 에이전트를 배포해 사용자가 일하는 곳에서 상호작용합니다.</p></div>
+      <div class="card"><h3>책임 있는 AI · 보안</h3><p>Microsoft의 책임 있는 AI 원칙에 맞춘 개인정보 보호, 보안, 규정 준수 검사가 내장되어 있습니다.</p></div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <h2>주요 활용 사례</h2>
+    <p class="sub">다양한 산업에서의 적용 예시</p>
+    <ol class="cases">
+      <li><strong>고객 지원 자동화</strong>소매 기업이 일반 문의 응답, 주문 추적, 반품 처리를 자동화해 대기 시간을 줄이고, 사람 상담원이 복잡한 문제에 집중하도록 합니다.</li>
+      <li><strong>공공기관 직원 셀프서비스</strong>HR 정책 검색, 휴가 신청, 규정 준수 안내를 자동화해 시간을 절약하고 정확한 정보 접근을 보장합니다.</li>
+      <li><strong>금융 워크플로 자동화</strong>문의와 신청 건을 모니터링하고 진행 상황을 업데이트해 처리 속도를 높이고 수작업 오류를 줄입니다.</li>
+      <li><strong>교육 · 학생 지원</strong>수강 신청 안내, 마감일 문의 응답, 학습 자료 링크 제공으로 학생을 돕습니다.</li>
+    </ol>
+  </section>
+
+  <section id="vscode">
+    <h2>개발자용 도구: Visual Studio Code 확장</h2>
+    <p class="sub">Copilot Studio 에이전트를 코드처럼 다루기</p>
+    <ul class="plain">
+      <li><b>에이전트 복제</b> — 기존 에이전트를 로컬 작업 공간으로 다운로드해 에이전트 정의를 다룹니다.</li>
+      <li><b>YAML 편집</b> — IntelliSense 지원과 함께 구조화된 YAML로 구성 요소를 편집합니다.</li>
+      <li><b>구성 요소 관리</b> — 지식 원본, 지식 파일, 도구, 토픽, 트리거, 스킬을 수정합니다.</li>
+      <li><b>동기화 작업</b> — 로컬 작업 공간과 Copilot Studio 간 변경 사항을 확인하고 적용합니다.</li>
+      <li><b>변경 적용</b> — Dataverse 환경에 새 에이전트를 만들거나 기존 에이전트를 업데이트합니다.</li>
+    </ul>
+    <div class="steps">
+      <div class="step"><span>STEP 1</span>확장 설치</div>
+      <div class="step"><span>STEP 2</span>에이전트 복제</div>
+      <div class="step"><span>STEP 3</span>로컬에서 구성 요소 편집</div>
+      <div class="step"><span>STEP 4</span>변경 사항 동기화</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  출처: <a href="https://learn.microsoft.com/microsoft-copilot-studio/system-service-card-copilot-studio" target="_blank" rel="noopener">Microsoft Learn — Copilot Studio</a>
+</footer>
+
+<script>
+  document.querySelectorAll('nav button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('nav button').forEach(function(b){ b.classList.remove('active'); });
+      document.querySelectorAll('section').forEach(function(s){ s.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.target).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
